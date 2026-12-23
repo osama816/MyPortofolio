@@ -16,9 +16,33 @@ import courses from "../assets/courses.png";
 import blog_laravel from "../assets/blog_laravel.png";
 import frontend_E_commerce from "../assets/frontend_E-commerce.png";
 import mealmain from "../assets/mealmain.png";
+import boslaImage from "../assets/bosla.jpg";
+import noorAlmamlakaImage from "../assets/noor-almamlaka.jpg";
+import atamnImage from "../assets/atamn.jpg";
 
 function Projects() {
   const projects = [
+    {
+      title: "Bosla (ITI Graduation Project)",
+      imageUrl: boslaImage,
+      tags: ["ITI Graduation", ".NET", "React", "Tailwind", "Bilingual"],
+      previewLink: "https://boslaa.vercel.app/",
+      githubLink: "",
+    },
+    {
+      title: "Noor Al-Mamlaka (Freelance)",
+      imageUrl: noorAlmamlakaImage,
+      tags: ["Freelance", "Bilingual", "Tourism", "Responsive", "Modern UI"],
+      previewLink: "https://xn--mgbew7eeagaeu.com/en",
+      githubLink: "",
+    },
+    {
+      title: "Atamn QR (Freelance)",
+      imageUrl: atamnImage,
+      tags: ["Freelance", "QR Medical", "Healthcare", "RTL", "Responsive"],
+      previewLink: "https://atamnqr.com/",
+      githubLink: "",
+    },
     {
       title: "Booking Courses",
       imageUrl: courses,
@@ -145,13 +169,15 @@ function Projects() {
                           Preview
                         </button>
                       )}
-                      <button
-                        className="project-card-btn github"
-                        onClick={() => window.open(project.githubLink)}
-                      >
-                        <i className="fa-brands fa-github"></i>
-                        Github
-                      </button>
+                      {project.githubLink && (
+                        <button
+                          className="project-card-btn github"
+                          onClick={() => window.open(project.githubLink)}
+                        >
+                          <i className="fa-brands fa-github"></i>
+                          Github
+                        </button>
+                      )}
                     </div>
                   </div>
                 </div>
