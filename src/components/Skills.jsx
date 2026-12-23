@@ -1,144 +1,168 @@
-import React, { useState } from "react";
-import Cards from "./Cards"; // Import your Cards component here
-import livewire from "../assets/livewire.png";
+import { useState } from "react";
+import { motion, useScroll, useTransform, useVelocity, useSpring } from "framer-motion";
+import { SKILLS } from "../data/portfolioData";
+import { Tilt3DCard } from "./ui/Tilt3DCard";
+import { TechIcon } from "./ui/TechIcons";
+
+const CATEGORIES = ["All", "Backend", "Frontend", "Data & Cloud"];
 
 function Skills() {
-  const skills = [
-    {
-      imageUrl: "https://cdn-icons-png.flaticon.com/512/732/732212.png",
-      title: "HTML",
-      category: "web",
-    },
-    {
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/62/CSS3_logo.svg/800px-CSS3_logo.svg.png",
-      title: "CSS",
-      category: "web",
-    },
-    {
-      imageUrl: "https://files.raycast.com/nwt9ncojkvwmjfkaada8upafvpnu",
-      title: "TailwindCSS",
-      category: "web",
-    },
-    {
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Bootstrap_logo.svg/1280px-Bootstrap_logo.svg.png",
-      title: "Bootstrap ",
-      category: "web",
-    },
-    {
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/3/3b/Javascript_Logo.png",
-      title: "Javascript",
-      category: "web",
-    },
-    // {
-    //   imageUrl:
-    //     "https://cdn.icon-icons.com/icons2/2699/PNG/512/jquery_logo_icon_167804.png",
-    //   title: "Jquery",
-    //   category: "web",
-    // },
-    // {
-    //   imageUrl:
-    //     "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1150px-React-icon.svg.png",
-    //   title: "React",
-    //   category: "web",
-    // },
-    {
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Webysther_20160423_-_Elephpant.svg/1280px-Webysther_20160423_-_Elephpant.svg.png",
-      title: "PHP",
-      category: "web",
-    },
-    {
-      imageUrl: "https://pngimg.com/d/mysql_PNG29.png",
-      title: "MySQL",
-      category: "web",
-    },
-    {
-      imageUrl:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Laravel.svg/1969px-Laravel.svg.png",
-      title: "Laravel",
-      category: "web",
-    },
-
-    {
-      imageUrl:
-        "https://img.icons8.com/?size=256&id=1BC75jFEBED6&format=png",
-      title: ".Net",
-      category: "web",
-    },
-    {
-      imageUrl:
-        "https://images.icon-icons.com/2429/PNG/512/figma_logo_icon_147289.png",
-      title: "Figma",
-      category: "web",
-    },
-    {
-      imageUrl: livewire,
-      title: "Livewire",
-      category: "web",
-    },
-  ];
-
-  const [filter, setFilter] = useState("all");
-
-  const handleFilterChange = (category) => {
-    setFilter(category);
-  };
+  const [filter, setFilter] = useState("All");
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, {
+    damping: 50,
+    stiffness: 350,
+  });
+  const skewX = useTransform(smoothVelocity, [-2000, 2000], [-6, 6]);
 
   const filteredSkills =
-    filter === "all"
-      ? skills
-      : skills.filter((skill) => skill.category === filter);
+    filter === "All"
+      ? SKILLS
+      : SKILLS.filter((skill) => skill.category === filter);
+
+  const marqueeItems = [...SKILLS, ...SKILLS];
 
   return (
-    <div id="skills" className="px-[5%] maxWidth py-4 hero !h-full bg-white text-slate-900 dark:bg-black dark:text-white">
-      <div className="grid col-span-2 mb-6 py-2">
-        <h1 className="text-3xl leading-12 text-center">
-          <span className="text-[32px] headingText">My Skills</span>
-        </h1>
-      </div>
-      {/* <div className="mb-5 flex justify-center flex-wrap items-center gap-3">
-        <button
-          className={`btn-outline transition ${
-            filter === "all"
-              ? "bg-slate-800 !text-white dark:bg-white dark:border-white dark:!text-slate-900"
-              : ""
-          }`}
-          onClick={() => handleFilterChange("all")}
+    <section id="skills" className="relative py-24 md:py-32 overflow-hidden">
+      <div className="maxWidth px-[5%]">
+        {/* Header + Filter Controls */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8"
         >
-          All
-        </button>
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-sky-500">
+              03 // Technical Arsenal
+            </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Technologies &amp;{" "}
+              <span className="text-gradient-editorial">Ecosystems.</span>
+            </h2>
+          </div>
 
-        <button
-          className={`btn-outline transition ${
-            filter === "web"
-              ? "bg-slate-800 !text-white dark:bg-white dark:border-white dark:!text-slate-900"
-              : ""
-          }`}
-          onClick={() => handleFilterChange("web")}
-        >
-          Web Development
-        </button>
+          {/* Animated Category Switcher */}
+          <div className="glass-panel inline-flex flex-wrap items-center gap-1.5 rounded-2xl p-1.5 w-fit">
+            {CATEGORIES.map((category) => {
+              const active = filter === category;
+              return (
+                <button
+                  key={category}
+                  type="button"
+                  onClick={() => setFilter(category)}
+                  className={`relative rounded-xl px-4 py-2 font-mono text-xs font-semibold transition-colors ${
+                    active
+                      ? "text-white"
+                      : "text-slate-600 hover:text-slate-950 dark:text-slate-400 dark:hover:text-white"
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="skillFilterPill"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      className="absolute inset-0 -z-10 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 shadow-md shadow-sky-500/25"
+                    />
+                  )}
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+        </motion.div>
 
-        <button
-          className={`btn-outline transition ${
-            filter === "tools"
-              ? "bg-slate-800 !text-white dark:bg-white dark:border-white dark:!text-slate-900"
-              : ""
-          }`}
-          onClick={() => handleFilterChange("tools")}
+        {/* Interactive 3D Tilt Skill Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 sm:gap-5"
         >
-          Productivity Tools
-        </button>
-      </div> */}
-      <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8 sm:gap-6 md:gap-8">
-        {filteredSkills.map((tech, index) => (
-          <Cards key={index} imageUrl={tech.imageUrl} title={tech.title} />
-        ))}
+          {filteredSkills.map((tech, idx) => (
+            <motion.div
+              layout
+              key={tech.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.03, 0.3) }}
+            >
+              <Tilt3DCard
+                maxTilt={12}
+                glareColor={`${tech.accent}33`}
+                className="glass-panel group rounded-2xl p-5 flex flex-col items-center justify-between gap-4 text-center h-full transition-colors hover:border-sky-400/40"
+              >
+                <div
+                  className="relative flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-100/80 dark:bg-white/[0.04] border border-slate-200/70 dark:border-white/10 transition-transform duration-300 group-hover:scale-110"
+                  style={{
+                    boxShadow: `0 0 0 0 ${tech.accent}00`,
+                  }}
+                >
+                  <div
+                    className="pointer-events-none absolute inset-0 rounded-2xl opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-45"
+                    style={{ backgroundColor: tech.accent }}
+                  />
+                  <TechIcon
+                    iconKey={tech.iconKey}
+                    iconUrl={tech.iconUrl}
+                    title={tech.title}
+                    className="relative z-10 h-9 w-9 text-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                    {tech.title}
+                  </h3>
+                  <span className="mt-1 inline-block font-mono text-[10px] uppercase tracking-wider text-slate-400">
+                    {tech.level}
+                  </span>
+                </div>
+              </Tilt3DCard>
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
-    </div>
+
+      {/* Velocity-Reactive Dual Marquee Strip */}
+      <div className="mt-16 space-y-3 overflow-hidden border-y border-slate-200/70 dark:border-white/10 bg-slate-100/50 dark:bg-white/[0.02] py-5">
+        <motion.div style={{ skewX }} className="animate-marquee-slow gap-4">
+          {marqueeItems.map((item, i) => (
+            <div
+              key={`row1-${item.id}-${i}`}
+              className="glass-panel flex items-center gap-2.5 rounded-full px-4 py-2 whitespace-nowrap"
+            >
+              <TechIcon
+                iconKey={item.iconKey}
+                iconUrl={item.iconUrl}
+                title={item.title}
+                className="h-4 w-4"
+              />
+              <span className="font-mono text-xs font-semibold text-slate-700 dark:text-slate-200">
+                {item.title}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+
+        <motion.div style={{ skewX }} className="animate-marquee-reverse gap-4">
+          {[...marqueeItems].reverse().map((item, i) => (
+            <div
+              key={`row2-${item.id}-${i}`}
+              className="glass-panel flex items-center gap-2.5 rounded-full px-4 py-2 whitespace-nowrap opacity-80"
+            >
+              <span
+                className="h-2 w-2 rounded-full"
+                style={{ backgroundColor: item.accent }}
+              />
+              <span className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                {item.category} // {item.title}
+              </span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+    </section>
   );
 }
 

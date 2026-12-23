@@ -1,4 +1,6 @@
-import React from "react";
+import { useEffect, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
 
 import Header from "./components/Header";
 import Home from "./components/Home";
@@ -8,31 +10,76 @@ import Projects from "./components/Projects";
 import Certificates from "./components/Certificates";
 import Contact from "./components/Contact";
 import Footer from "./components/footer";
-import "./App.css";
-import toastr from "toastr";
-import "toastr/build/toastr.min.css";
+import NotFound from "./components/NotFound";
+import { useTheme } from "./components/DarkMode";
 
-function App() {
-  // Initialize toastr options
-  toastr.options = {
-    closeButton: true,
-    progressBar: true,
-    positionClass: "toast-top-center",
-    timeOut: 5000, // 5 seconds
-  };
+import { SmoothScrollProvider } from "./components/ui/SmoothScrollProvider";
+import { AmbientBackground } from "./components/ui/AmbientBackground";
+import { CustomCursor } from "./components/ui/CustomCursor";
+import { ScrollHUD } from "./components/ui/ScrollHUD";
+import { Preloader } from "./components/ui/Preloader";
+import { CommandPalette } from "./components/ui/CommandPalette";
+
+import "./App.css";
+
+function PortfolioPage() {
+  const { isDarkMode, toggleDarkMode } = useTheme();
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  useEffect(() => {
+    const onOpen = () => setCommandOpen(true);
+    window.addEventListener("open-command-palette", onOpen);
+    return () => window.removeEventListener("open-command-palette", onOpen);
+  }, []);
 
   return (
-    <div className="min-h-[100vh] dark:bg-gradient-to-tr dark:from-slate-800 dark:to-gray-900 dark:text-white">
-      <Header />
-      <div id="toast-container" className="mt-4 toast-top-center outline-2 outline-blue-400" />
-  <Home />
-  <About />
-  <Skills />
-  <Certificates />
-  <Projects />
-  <Contact />
-  <Footer />
-    </div>
+    <SmoothScrollProvider>
+      <div className="relative min-h-screen">
+        <Preloader />
+        <AmbientBackground />
+        <CustomCursor />
+        <ScrollHUD />
+
+        <Toaster
+          position="top-center"
+          theme={isDarkMode ? "dark" : "light"}
+          richColors
+        />
+
+        <Header
+          isDarkMode={isDarkMode}
+          onToggleTheme={toggleDarkMode}
+          onOpenCommand={() => setCommandOpen(true)}
+        />
+
+        <CommandPalette
+          open={commandOpen}
+          onClose={() => setCommandOpen(false)}
+          isDarkMode={isDarkMode}
+          onToggleTheme={toggleDarkMode}
+        />
+
+        <main>
+          <Home isDarkMode={isDarkMode} />
+          <About />
+          <Skills />
+          <Projects />
+          <Certificates />
+          <Contact />
+        </main>
+
+        <Footer />
+      </div>
+    </SmoothScrollProvider>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<PortfolioPage />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
 

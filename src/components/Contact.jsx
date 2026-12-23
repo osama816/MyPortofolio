@@ -1,7 +1,20 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import emailjs from "emailjs-com";
-import toastr from "toastr";
-import "toastr/build/toastr.min.css";
+import { toast } from "sonner";
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Copy,
+  Check,
+  Send,
+  Loader2,
+  Sparkles,
+} from "lucide-react";
+import { PROFILE } from "../data/portfolioData";
+import { Tilt3DCard } from "./ui/Tilt3DCard";
+import { MagneticWrapper } from "./ui/MagneticWrapper";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -9,12 +22,19 @@ const Contact = () => {
     email: "",
     message: "",
   });
-
   const [loading, setLoading] = useState(false);
+  const [copiedField, setCopiedField] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCopy = (label, value) => {
+    navigator.clipboard?.writeText(value);
+    setCopiedField(label);
+    toast.success(`${label} copied to clipboard`);
+    setTimeout(() => setCopiedField(null), 2000);
   };
 
   const handleSubmit = async (e) => {
@@ -23,172 +43,238 @@ const Contact = () => {
 
     try {
       await emailjs.send(
-        'service_gs59twz',
-        'template_f30vl12',
+        "service_gs59twz",
+        "template_f30vl12",
         formData,
-        'Sx4GTNhvPdROttttk'
+        "Sx4GTNhvPdROttttk"
       );
-      toastr.success("Email sent successfully", {
-        timeOut: 5000,
-        positionClass: "toast-top-center",
-      });
+      toast.success("Message delivered! I will get back to you soon.");
       setFormData({ subject: "", email: "", message: "" });
-    } catch (error) {
-      toastr.error("Oops! Something went wrong", {
-        timeOut: 5000,
-        positionClass: "toast-top-center",
-      });
+    } catch {
+      toast.error("Could not send email right now. Please try WhatsApp or direct email.");
     } finally {
       setLoading(false);
     }
   };
 
-  const socialLinks = [
-    { icon: "fa-brands fa-facebook", url: "https://www.facebook.com/share/1A3jrR5dwM/", color: "#1877F2", label: "Facebook" },
-    { icon: "fa-brands fa-linkedin", url: "https://www.linkedin.com/in/osama-elgendy-416329331/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_apps", color: "#0A66C2", label: "LinkedIn" },
-    { icon: "fa-brands fa-whatsapp", url: "https://wa.me/201202665670", color: "#25D366", label: "WhatsApp" },
-    { icon: "fa-brands fa-github", url: "https://github.com/osama816", color: "#333", label: "GitHub" },
+  const contactCards = [
+    {
+      label: "Email",
+      value: PROFILE.email,
+      icon: Mail,
+      copyable: true,
+    },
+    {
+      label: "Phone / WhatsApp",
+      value: PROFILE.phone,
+      icon: Phone,
+      copyable: true,
+    },
+    {
+      label: "Location",
+      value: PROFILE.location,
+      icon: MapPin,
+      copyable: false,
+    },
   ];
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-black overflow-hidden">
+    <section id="contact" className="relative py-24 md:py-32 overflow-hidden">
       <div className="maxWidth px-[5%]">
-        <div className="mb-12 text-center">
-          <h2 className="text-3xl font-bold text-slate-900 dark:text-white">
-            Get In <span className="text-blue-500">Touch</span>
-          </h2>
-          <p className="mt-3 text-slate-500 dark:text-slate-400 text-sm max-w-lg mx-auto">
-            Seeking assistance with your project? As a dedicated developer, I offer comprehensive services. Feel free to reach out!
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55 }}
+          className="mb-14 flex flex-col md:flex-row md:items-end justify-between gap-6"
+        >
+          <div>
+            <span className="font-mono text-xs uppercase tracking-[0.25em] text-sky-500">
+              06 // Contact Studio
+            </span>
+            <h2 className="mt-3 font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-950 dark:text-white">
+              Let&apos;s Build{" "}
+              <span className="text-gradient-editorial">Together.</span>
+            </h2>
+          </div>
+
+          <p className="max-w-md text-sm text-slate-600 dark:text-slate-400">
+            Looking for a Full-Stack Engineer for your product, freelance build, or engineering team? Drop a message and let&apos;s connect.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="flex flex-col lg:flex-row gap-10 items-stretch">
-          {/* Contact Info Side */}
-          <div className="flex-1 flex flex-col gap-6">
-            {/* Info Cards */}
-            <div className="contact-info-card">
-              <div className="contact-info-icon">
-                <i className="fa-solid fa-envelope"></i>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email</h4>
-                <p className="text-slate-800 dark:text-white font-medium mt-1">elgendyo240@gmail.com</p>
-              </div>
-            </div>
-
-            <div className="contact-info-card">
-              <div className="contact-info-icon">
-                <i className="fa-solid fa-phone"></i>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Phone</h4>
-                <p className="text-slate-800 dark:text-white font-medium mt-1">+20 120 266 5670</p>
-              </div>
-            </div>
-
-            <div className="contact-info-card">
-              <div className="contact-info-icon">
-                <i className="fa-solid fa-location-dot"></i>
-              </div>
-              <div>
-                <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Location</h4>
-                <p className="text-slate-800 dark:text-white font-medium mt-1">Egypt</p>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-2">
-              <h4 className="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-4">Follow Me</h4>
-              <div className="flex gap-3">
-                {socialLinks.map((social, index) => (
-                  <a
-                    key={index}
-                    href={social.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-social-btn"
-                    style={{ '--social-color': social.color }}
-                    title={social.label}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          {/* Left Info Column */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-5 flex flex-col justify-between gap-5"
+          >
+            <div className="space-y-4">
+              {contactCards.map((card) => {
+                const Icon = card.icon;
+                const isCopied = copiedField === card.label;
+                return (
+                  <Tilt3DCard
+                    key={card.label}
+                    maxTilt={5}
+                    className="glass-panel rounded-2xl p-5 flex items-center justify-between gap-4 transition-colors hover:border-sky-400/50"
                   >
-                    <i className={`${social.icon} text-lg`}></i>
-                  </a>
+                    <div className="flex items-center gap-4">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-sky-500 to-indigo-600 text-white shadow-lg shadow-sky-500/20">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-widest text-slate-400">
+                          {card.label}
+                        </p>
+                        <p className="mt-0.5 font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white break-all">
+                          {card.value}
+                        </p>
+                      </div>
+                    </div>
+
+                    {card.copyable && (
+                      <button
+                        type="button"
+                        onClick={() => handleCopy(card.label, card.value)}
+                        title={`Copy ${card.label}`}
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-300/70 dark:border-white/10 text-slate-500 hover:border-sky-400 hover:text-sky-500 dark:text-slate-300"
+                      >
+                        {isCopied ? (
+                          <Check className="h-4 w-4 text-emerald-500" />
+                        ) : (
+                          <Copy className="h-4 w-4" />
+                        )}
+                      </button>
+                    )}
+                  </Tilt3DCard>
+                );
+              })}
+            </div>
+
+            {/* Social Channels Box */}
+            <div className="glass-panel rounded-2xl p-6">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono text-xs uppercase tracking-widest text-slate-400">
+                  Direct Channels
+                </span>
+                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-emerald-500">
+                  <Sparkles className="h-3 w-3" /> Fast Response
+                </span>
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {PROFILE.socialLinks.map((social) => (
+                  <MagneticWrapper key={social.name} strength={0.28}>
+                    <a
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={social.name}
+                      className="glass-panel flex h-12 w-12 items-center justify-center rounded-xl text-slate-600 transition-all hover:-translate-y-0.5 hover:border-sky-400/60 hover:text-sky-500 dark:text-slate-300 dark:hover:text-sky-400"
+                    >
+                      <i className={`${social.icon} text-lg`} />
+                    </a>
+                  </MagneticWrapper>
                 ))}
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          {/* Contact Form Side */}
-          <div className="flex-1">
-            <form onSubmit={handleSubmit} className="contact-form">
-              <div className="flex flex-col">
-                <label htmlFor="email" className="contact-label">Enter Your Email</label>
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="your@email.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  className="contact-input"
-                  required
-                />
+          {/* Right Form Column */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            className="lg:col-span-7"
+          >
+            <form
+              onSubmit={handleSubmit}
+              className="glass-panel border-beam-glow rounded-3xl p-6 sm:p-8 flex flex-col gap-5 h-full"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="contact-email"
+                    className="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                  >
+                    Your Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    type="email"
+                    name="email"
+                    placeholder="you@company.com"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    className="rounded-xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-2">
+                  <label
+                    htmlFor="contact-subject"
+                    className="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                  >
+                    Subject
+                  </label>
+                  <input
+                    id="contact-subject"
+                    type="text"
+                    name="subject"
+                    placeholder="Project, Role, or Collaboration"
+                    value={formData.subject}
+                    onChange={handleChange}
+                    required
+                    className="rounded-xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
+                  />
+                </div>
               </div>
-              <div className="flex flex-col">
-                <label htmlFor="subject" className="contact-label">Email Subject</label>
-                <input
-                  type="text"
-                  name="subject"
-                  placeholder="What's this about?"
-                  value={formData.subject}
-                  onChange={handleChange}
-                  className="contact-input"
-                  required
-                />
-              </div>
-              <div className="flex flex-col">
-                <label htmlFor="message" className="contact-label">Your Message</label>
+
+              <div className="flex flex-col gap-2 flex-1">
+                <label
+                  htmlFor="contact-message"
+                  className="font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400"
+                >
+                  Project Brief / Message
+                </label>
                 <textarea
+                  id="contact-message"
                   name="message"
-                  placeholder="Tell me about your project..."
+                  placeholder="Tell me about your goals, timeline, and stack..."
                   value={formData.message}
                   onChange={handleChange}
-                  className="contact-input !h-[180px] resize-none"
                   required
-                ></textarea>
+                  rows={6}
+                  className="h-full min-h-[160px] resize-none rounded-xl border border-slate-300/80 dark:border-white/10 bg-white/70 dark:bg-white/[0.04] px-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-sky-500 focus:outline-none focus:ring-2 focus:ring-sky-500/20 transition-all"
+                />
               </div>
 
-              <button
-                type="submit"
-                className="contact-submit-btn"
-                disabled={loading}
-              >
-                {loading ? (
-                  <div className="flex items-center justify-center gap-2">
-                    <svg
-                      aria-hidden="true"
-                      className="w-5 h-5 animate-spin text-white/50 fill-white"
-                      viewBox="0 0 100 101"
-                      fill="none"
-                    >
-                      <path
-                        d="M100 50.5908C100 78.2051 77.6142 100.591 50 100.591C22.3858 100.591 0 78.2051 0 50.5908C0 22.9766 22.3858 0.59082 50 0.59082C77.6142 0.59082 100 22.9766 100 50.5908ZM9.08144 50.5908C9.08144 73.1895 27.4013 91.5094 50 91.5094C72.5987 91.5094 90.9186 73.1895 90.9186 50.5908C90.9186 27.9921 72.5987 9.67226 50 9.67226C27.4013 9.67226 9.08144 27.9921 9.08144 50.5908Z"
-                        fill="currentColor"
-                      />
-                      <path
-                        d="M93.9676 39.0409C96.393 38.4038 97.8624 35.9116 97.0079 33.5539C95.2932 28.8227 92.871 24.3692 89.8167 20.348C85.8452 15.1192 80.8826 10.7238 75.2124 7.41289C69.5422 4.10194 63.2754 1.94025 56.7698 1.05124C51.7666 0.367541 46.6976 0.446843 41.7345 1.27873C39.2613 1.69328 37.813 4.19778 38.4501 6.62326C39.0873 9.04874 41.5694 10.4717 44.0505 10.1071C47.8511 9.54855 51.7191 9.52689 55.5402 10.0491C60.8642 10.7766 65.9928 12.5457 70.6331 15.2552C75.2735 17.9648 79.3347 21.5619 82.5849 25.841C84.9175 28.9121 86.7997 32.2913 88.1811 35.8758C89.083 38.2158 91.5421 39.6781 93.9676 39.0409Z"
-                        fill="currentFill"
-                      />
-                    </svg>
-                    <span>Sending...</span>
-                  </div>
-                ) : (
-                  <span className="flex items-center justify-center gap-2">
-                    <i className="fa-solid fa-paper-plane"></i>
-                    Send Message
-                  </span>
-                )}
-              </button>
+              <MagneticWrapper strength={0.14} className="w-full">
+                <button
+                  type="submit"
+                  disabled={loading}
+                  className="w-full inline-flex items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-4 font-display text-sm font-bold uppercase tracking-wider text-white shadow-lg shadow-sky-500/25 transition-all hover:opacity-95 disabled:opacity-60"
+                >
+                  {loading ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" />
+                      <span>Send Message</span>
+                    </>
+                  )}
+                </button>
+              </MagneticWrapper>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
