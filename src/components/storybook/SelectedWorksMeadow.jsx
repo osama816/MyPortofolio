@@ -70,29 +70,31 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
 
       {/* Animated Drifting Clouds outside panoramic twilight window */}
       <div
-        style={{ left: "0%", top: "4%", width: "78%", height: "48%" }}
+        style={{ left: "0%", top: "0%", width: "78%", height: "54%" }}
         className="pointer-events-none absolute overflow-hidden z-[5]"
       >
-        <svg
-          viewBox="0 0 260 90"
-          style={{ animationDelay: "-14s" }}
-          className="cloud-pass-slow absolute top-[18%] left-0 w-[210px] opacity-25"
+        <div
+          style={{ top: "14%", "--cloud-dur": "24s", "--cloud-delay": "-5s" }}
+          className="window-cloud-track pointer-events-none absolute inset-x-0 opacity-40"
         >
-          <path
-            d="M28 72 H225 C242 72 252 60 245 45 C239 32 222 29 211 33 C205 14 185 4 166 11 C156 14 149 21 145 29 C136 18 118 14 103 22 C93 27 88 36 86 44 C70 38 50 44 43 57 C32 56 22 63 28 72 Z"
-            fill="#FDE2C8"
-          />
-        </svg>
-        <svg
-          viewBox="0 0 220 75"
-          style={{ animationDelay: "-28s" }}
-          className="cloud-pass-med absolute top-[46%] left-0 w-[160px] opacity-20"
+          <svg viewBox="0 0 260 90" className="w-[30%] h-auto">
+            <path
+              d="M28 72 H225 C242 72 252 60 245 45 C239 32 222 29 211 33 C205 14 185 4 166 11 C156 14 149 21 145 29 C136 18 118 14 103 22 C93 27 88 36 86 44 C70 38 50 44 43 57 C32 56 22 63 28 72 Z"
+              fill="#FDE2C8"
+            />
+          </svg>
+        </div>
+        <div
+          style={{ top: "42%", "--cloud-dur": "32s", "--cloud-delay": "-19s" }}
+          className="window-cloud-track pointer-events-none absolute inset-x-0 opacity-30"
         >
-          <path
-            d="M20 62 H195 C210 62 216 50 207 39 C199 30 184 30 176 34 C170 16 150 9 134 17 C124 22 119 29 116 36 C103 25 84 26 74 37 C61 32 45 38 40 49 C28 48 16 54 20 62 Z"
-            fill="#FFEAD5"
-          />
-        </svg>
+          <svg viewBox="0 0 220 75" className="w-[24%] h-auto">
+            <path
+              d="M20 62 H195 C210 62 216 50 207 39 C199 30 184 30 176 34 C170 16 150 9 134 17 C124 22 119 29 116 36 C103 25 84 26 74 37 C61 32 45 38 40 49 C28 48 16 54 20 62 Z"
+              fill="#FFEAD5"
+            />
+          </svg>
+        </div>
       </div>
 
       {/* Feathered Outer-Glow Silhouette Cutout over the Painted Laptop */}

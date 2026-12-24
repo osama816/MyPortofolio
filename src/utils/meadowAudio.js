@@ -156,6 +156,47 @@ class MeadowSoundEngine {
     });
   }
 
+  playMugClink() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [1320, 1980].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.045);
+
+      gain.gain.setValueAtTime(0.0001, now + i * 0.045);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.045 + 0.008);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.045 + 0.19);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + i * 0.045);
+      osc.stop(now + i * 0.045 + 0.21);
+    });
+  }
+
+  playLampSwitch() {
+    const ctx = this.ensureCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(240, now);
+    osc.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.exponentialRampToValueAtTime(0.06, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  }
+
   start() {
     const ctx = this.ensureCtx();
     if (!ctx) return false;
