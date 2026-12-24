@@ -3,22 +3,22 @@ import { ArrowLeft } from "lucide-react";
 
 function NotFound() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center px-6 text-center bg-[#F4F6FA] dark:bg-[#05060B]">
-      <span className="font-mono text-xs uppercase tracking-[0.3em] text-sky-500">
-        Error 404
+    <div className="flex min-h-screen flex-col items-center justify-center bg-[#F6F3EC] px-6 text-center text-[#1E221B]">
+      <span className="font-mono text-xs uppercase tracking-[0.25em] text-[#2E6B1E]">
+        Page not found
       </span>
-      <h1 className="mt-4 font-display text-7xl sm:text-9xl font-extrabold text-gradient-editorial">
+      <h1 className="mt-3 font-display text-7xl sm:text-9xl font-black text-[#6D0F24]">
         404
       </h1>
-      <p className="mt-4 max-w-md text-base text-slate-600 dark:text-slate-400">
-        The requested route does not exist in this portfolio space.
+      <p className="mt-3 font-hand text-3xl text-[#5D5346]">
+        looks like this meadow trail doesn&apos;t exist yet
       </p>
       <Link
         to="/"
-        className="mt-8 inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-sky-500/20"
+        className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#274E13] px-6 py-3 font-mono text-xs uppercase tracking-[0.18em] text-white hover:bg-[#1D3B0E] transition-colors"
       >
         <ArrowLeft className="h-4 w-4" />
-        <span>Return Home</span>
+        <span>Back to the meadow</span>
       </Link>
     </div>
   );

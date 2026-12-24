@@ -1,17 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  Search,
-  ArrowUpRight,
-  Copy,
-  FileText,
-  Moon,
-  Sun,
-  Compass,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Copy, FileText, Moon, Search, Sun, X } from "lucide-react";
 import { toast } from "sonner";
-import { PROFILE, FLAGSHIP_PROJECTS } from "../../data/portfolioData";
+import { FLAGSHIP_PROJECTS, PROFILE } from "../../data/portfolioData";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 
 export function CommandPalette({ open, onClose, isDarkMode, onToggleTheme }) {
@@ -19,7 +10,7 @@ export function CommandPalette({ open, onClose, isDarkMode, onToggleTheme }) {
   const { scrollToSection } = useSmoothScroll();
 
   useEffect(() => {
-    const handleKeyDown = (e) => {
+    const onKey = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (open) onClose();
@@ -28,88 +19,49 @@ export function CommandPalette({ open, onClose, isDarkMode, onToggleTheme }) {
         onClose();
       }
     };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
   }, [open, onClose]);
 
-  const actions = [
-    {
-      group: "Navigation",
-      label: "Go to Intro / Hero",
-      hint: "#home",
-      icon: Compass,
-      run: () => scrollToSection("home"),
-    },
-    {
-      group: "Navigation",
-      label: "Go to About & Architecture",
-      hint: "#about",
-      icon: Compass,
-      run: () => scrollToSection("about"),
-    },
-    {
-      group: "Navigation",
-      label: "Go to Tech Stack & Skills",
-      hint: "#skills",
-      icon: Compass,
-      run: () => scrollToSection("skills"),
-    },
-    {
-      group: "Navigation",
-      label: "Go to Featured Work",
-      hint: "#projects",
-      icon: Compass,
-      run: () => scrollToSection("projects"),
-    },
-    {
-      group: "Navigation",
-      label: "Go to Certificates",
-      hint: "#certificates",
-      icon: Compass,
-      run: () => scrollToSection("certificates"),
-    },
-    {
-      group: "Navigation",
-      label: "Go to Contact Studio",
-      hint: "#contact",
-      icon: Compass,
-      run: () => scrollToSection("contact"),
-    },
-    ...FLAGSHIP_PROJECTS.map((proj) => ({
-      group: "Flagship Live Apps",
-      label: `Launch ${proj.title} — ${proj.badge}`,
-      hint: "External",
+  const commands = [
+    { group: "Index", label: "01 // Intro Stage", run: () => scrollToSection("home") },
+    { group: "Index", label: "02 // Manifesto & Profile", run: () => scrollToSection("manifesto") },
+    { group: "Index", label: "03 // Capabilities & Stack", run: () => scrollToSection("capabilities") },
+    { group: "Index", label: "04 // Flagship Work (Horizontal)", run: () => scrollToSection("work") },
+    { group: "Index", label: "05 // Selected Archive", run: () => scrollToSection("archive") },
+    { group: "Index", label: "06 // Credentials", run: () => scrollToSection("credentials") },
+    { group: "Index", label: "07 // Contact Studio", run: () => scrollToSection("contact") },
+    ...FLAGSHIP_PROJECTS.map((p) => ({
+      group: "Live Production",
+      label: `Launch ${p.title} (${p.badge})`,
       icon: ArrowUpRight,
-      run: () => window.open(proj.previewLink, "_blank", "noopener,noreferrer"),
+      run: () => window.open(p.previewLink, "_blank", "noopener,noreferrer"),
     })),
     {
-      group: "Quick Actions",
+      group: "Action",
       label: `Copy Email (${PROFILE.email})`,
-      hint: "Clipboard",
       icon: Copy,
       run: () => {
         navigator.clipboard?.writeText(PROFILE.email);
-        toast.success("Email copied to clipboard");
+        toast.success("Email copied");
       },
     },
     {
-      group: "Quick Actions",
+      group: "Action",
       label: "Open Resume / CV",
-      hint: "Google Drive",
       icon: FileText,
       run: () => window.open(PROFILE.cvUrl, "_blank", "noopener,noreferrer"),
     },
     {
-      group: "Quick Actions",
-      label: isDarkMode ? "Switch to Light Theme" : "Switch to Obsidian Dark Theme",
-      hint: "Theme",
+      group: "Action",
+      label: isDarkMode ? "Switch to Gallery Bone Light" : "Switch to Carbon Noir Dark",
       icon: isDarkMode ? Sun : Moon,
       run: () => onToggleTheme(),
     },
   ];
 
-  const filtered = actions.filter((item) =>
-    item.label.toLowerCase().includes(query.toLowerCase())
+  const filtered = commands.filter((c) =>
+    c.label.toLowerCase().includes(query.toLowerCase())
   );
 
   return (
@@ -120,71 +72,53 @@ export function CommandPalette({ open, onClose, isDarkMode, onToggleTheme }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-[9990] flex items-start justify-center bg-black/65 px-4 pt-24 backdrop-blur-md"
+          className="fixed inset-0 z-[9990] flex items-start justify-center bg-black/75 px-4 pt-24 backdrop-blur-sm"
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: -12 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.96, y: -12 }}
-            transition={{ duration: 0.2 }}
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
             onClick={(e) => e.stopPropagation()}
-            className="glass-panel w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl"
+            className="w-full max-w-xl bg-[#F4F0E8] dark:bg-[#121210] hairline-all text-[#0A0A09] dark:text-[#F4F0E8]"
           >
-            <div className="flex items-center gap-3 border-b border-slate-200/70 dark:border-white/10 px-4 py-3.5">
-              <Search className="h-4 w-4 text-sky-500" />
+            <div className="flex items-center gap-3 px-4 py-3.5 hairline-b">
+              <Search className="h-4 w-4 text-[#FF4D00]" />
               <input
-                type="text"
                 autoFocus
+                type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Type a section, project, or action..."
-                className="w-full bg-transparent text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none border-none"
+                placeholder="Jump to section, project, or action..."
+                className="w-full bg-transparent font-mono text-xs outline-none placeholder:text-[#8E8A80]"
               />
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-200/50 dark:hover:bg-white/10"
-              >
+              <button type="button" onClick={onClose} className="hover:text-[#FF4D00]">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="max-h-[360px] overflow-y-auto p-2">
-              {filtered.length === 0 ? (
-                <p className="py-10 text-center text-sm text-slate-400">
-                  No matching commands found.
-                </p>
-              ) : (
-                filtered.map((item, idx) => {
-                  const Icon = item.icon;
-                  return (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => {
-                        item.run();
-                        onClose();
-                      }}
-                      className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-sky-500/10 dark:hover:bg-white/10"
-                    >
-                      <div className="flex items-center gap-3">
-                        <Icon className="h-4 w-4 text-sky-500 dark:text-sky-400" />
-                        <div>
-                          <div className="font-medium text-slate-800 dark:text-slate-100">
-                            {item.label}
-                          </div>
-                          <div className="font-mono text-[10px] uppercase tracking-wider text-slate-400">
-                            {item.group}
-                          </div>
-                        </div>
+            <div className="max-h-[360px] overflow-y-auto">
+              {filtered.map((item, i) => {
+                const Icon = item.icon || ArrowUpRight;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => {
+                      item.run();
+                      onClose();
+                    }}
+                    className="flex w-full items-center justify-between px-4 py-3 text-left hairline-b transition-colors hover:bg-[#FF4D00] hover:text-[#F4F0E8] group"
+                  >
+                    <div>
+                      <div className="text-sm font-medium">{item.label}</div>
+                      <div className="font-mono text-[10px] uppercase tracking-widest text-[#8E8A80] group-hover:text-[#F4F0E8]/80">
+                        {item.group}
                       </div>
-                      <span className="font-mono text-[11px] text-slate-400">
-                        {item.hint}
-                      </span>
-                    </button>
-                  );
-                })
-              )}
+                    </div>
+                    <Icon className="h-3.5 w-3.5 opacity-60 group-hover:opacity-100" />
+                  </button>
+                );
+              })}
             </div>
           </motion.div>
         </motion.div>
