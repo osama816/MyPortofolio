@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Award, Headphones, Laptop, BookOpen, Pause, Play } from "lucide-react";
+import { Pause, Play } from "lucide-react";
 import heroStudio from "../../assets/studio/hero-studio.jpg";
+import skyTwilight from "../../assets/studio/sky-twilight.jpg";
 import laptopCutout from "../../assets/studio/laptop-cutout.png";
 import bookCutout from "../../assets/studio/book-cutout.png";
 import headphonesCutout from "../../assets/studio/headphones-cutout.png";
@@ -354,7 +355,7 @@ export function HeroMeadow({
         className="absolute z-30 cursor-pointer bg-transparent focus:outline-none"
       >
         <span
-          className={`animate-soft-bob pointer-events-none absolute top-[48%] -left-[44%] sm:-left-[34%] whitespace-nowrap rounded-full px-2.5 lg:px-3.5 py-1 lg:py-1.5 text-[9px] lg:text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md transition-all duration-300 ${
+          className={`animate-soft-bob pointer-events-none absolute top-[48%] -left-[22%] lg:-left-[34%] whitespace-nowrap rounded-full px-2 lg:px-3.5 py-0.5 lg:py-1.5 text-[9px] lg:text-xs font-semibold shadow-[0_8px_24px_rgba(0,0,0,0.22)] backdrop-blur-md transition-all duration-300 ${
             hoveredObj === "laptop"
               ? "bg-white/95 text-[#141B2D] scale-105"
               : "bg-white/75 text-[#141B2D]"
@@ -499,70 +500,103 @@ export function HeroMeadow({
         </div>
       </div>
 
-      {/* ================= MOBILE & TABLET RESPONSIVE STAGE (< 1024px) ================= */}
-      <div className="lg:hidden min-h-[100svh] flex flex-col justify-center bg-[#141B2D] pt-20 pb-10 px-4 sm:px-8 gap-6">
-        <div className="max-w-3xl mx-auto w-full flex flex-col gap-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-3 text-left">
-              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-amber-200 border border-white/15">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] animate-pulse" />
-                Full-Stack Engineer · .NET · Laravel · React
-              </p>
-              <h1 className="font-display font-black uppercase tracking-[-0.03em] leading-[0.9] text-[#FFFDF8] text-4xl xs:text-5xl md:text-6xl">
-                WHERE
-                <br />
-                SYSTEMS
-                <br />
-                <span className="text-[#FDE68A]">GROW</span>
-              </h1>
-            </div>
+      {/* ================= MOBILE & TABLET SEAMLESS FULL-SCREEN STUDIO STAGE (< 1024px) ================= */}
+      <div className="lg:hidden relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#2E1E13]">
+        {/* Continuous Painted Twilight Sky Filling Upper Studio Window Seamlessly */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] overflow-hidden">
+          <img
+            src={skyTwilight}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover object-center opacity-95"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/45 via-transparent to-[#2E1E13]/35" />
+        </div>
 
-            <div className="flex justify-start md:justify-end">
-              <VinylPlayerPill />
-            </div>
-          </div>
+        {/* Full-Bleed Walnut Studio Desk Bottom Extension so Tall 9:20 Screens Have Zero Gaps */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-b from-[#784A2A] via-[#56331B] to-[#321B0D]"
+        />
 
-          <div className="relative w-full aspect-video overflow-hidden rounded-2xl border border-white/15 shadow-2xl">
+        {/* Exact Desktop Hero Artwork Pinned Full-Width & Seamless (shows Plaque, Headphones, Osama, Notebook & Laptop at native 16:9!) */}
+        <div className="absolute inset-x-0 bottom-[38px] sm:bottom-[44px] w-full overflow-visible">
+          <motion.div
+            animate={
+              zoomOrigin
+                ? { scale: 1.24, opacity: 0.22 }
+                : { scale: 1, opacity: 1 }
+            }
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            style={{
+              transformOrigin: zoomOrigin || "50% 60%",
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+            }}
+            className="relative w-[164%] -left-[58%] aspect-video"
+          >
             <img
               src={heroStudio}
-              alt="Osama Elgendy software engineering studio"
-              className="h-full w-full object-cover"
+              alt="Osama Elgendy relaxing at his software engineering studio desk"
+              className="h-full w-full object-fill"
             />
             {renderHotspots()}
-          </div>
+          </motion.div>
+        </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        {/* Top Typography Safely Below Fixed Header Pill (Zero Overlap!) */}
+        <div className="pointer-events-none relative z-20 px-4 sm:px-8 pt-[74px] flex flex-col items-start gap-2.5 max-w-[92vw]">
+          <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/60 px-2.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white/95 backdrop-blur-md border border-white/25">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
+            <span>Full-Stack Software Engineer · .NET · Laravel · React</span>
+          </p>
+
+          <h1 className="hero-display-shadow font-display font-black uppercase tracking-[-0.03em] leading-[0.88] text-[#FFFDF8] text-[clamp(2.35rem,10.5vw,3.9rem)]">
+            <span className="block">WHERE</span>
+            <span className="block">SYSTEMS</span>
+            <span className="block text-[#FDE68A]">GROW</span>
+          </h1>
+
+          <div className="origin-top-left scale-[0.88] xs:scale-95 sm:scale-100">
+            <VinylPlayerPill />
+          </div>
+        </div>
+
+        {/* Sleek Desktop-Matching Bottom Interactive Cue Bar (Every Tag Is Tap-Enabled!) */}
+        <div className="absolute bottom-3 left-3 right-3 z-30 flex items-center justify-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-[#0F172A]/75 px-3 py-1.5 font-mono text-[10px] text-white/95 backdrop-blur-md border border-white/20 shadow-lg">
             <button
               type="button"
               onClick={(e) => launchPortal(onOpenLaptop, e, "50% 50%")}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 py-3 px-2 text-white text-xs font-medium hover:bg-white/20 transition-colors"
+              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
             >
-              <Laptop className="h-4 w-4 text-[#FDE68A]" />
-              <span>Systems</span>
+              Laptop → Systems
             </button>
+            <span className="opacity-40">·</span>
             <button
               type="button"
               onClick={(e) => launchPortal(onOpenCertificates, e, "50% 50%")}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 py-3 px-2 text-white text-xs font-medium hover:bg-white/20 transition-colors"
+              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
             >
-              <Award className="h-4 w-4 text-amber-300" />
-              <span>Certificates</span>
+              Plaque → Certs
             </button>
+            <span className="opacity-40">·</span>
             <button
               type="button"
               onClick={(e) => launchPortal(onOpenNotebook, e, "50% 50%")}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 py-3 px-2 text-white text-xs font-medium hover:bg-white/20 transition-colors"
+              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
             >
-              <BookOpen className="h-4 w-4 text-[#FDE68A]" />
-              <span>About Me</span>
+              Book → About
             </button>
+            <span className="opacity-40">·</span>
             <button
               type="button"
               onClick={(e) => launchPortal(onOpenContact, e, "50% 50%")}
-              className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 border border-white/15 py-3 px-2 text-white text-xs font-medium hover:bg-white/20 transition-colors"
+              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
             >
-              <Headphones className="h-4 w-4 text-sky-300" />
-              <span>Contact</span>
+              Audio → Contact
             </button>
           </div>
         </div>

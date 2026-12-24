@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown } from "lucide-react";
 import worksDeskLaptop from "../../assets/studio/works-desk-laptop.jpg";
+import skyTwilight from "../../assets/studio/sky-twilight.jpg";
 import worksLaptopCutout from "../../assets/studio/works-laptop-cutout.png";
 import { meadowAudio } from "../../utils/meadowAudio";
 
@@ -249,48 +250,77 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
         </motion.button>
       </div>
 
-      {/* ================= MOBILE & TABLET RESPONSIVE STAGE (< 1024px) ================= */}
-      <div className="lg:hidden min-h-[100svh] flex flex-col justify-center px-4 sm:px-8 pt-20 pb-12 gap-5">
-        <div className="max-w-3xl mx-auto w-full space-y-5">
-          <motion.div
-            animate={opening ? { opacity: 0, y: -12 } : { opacity: 1, y: 0 }}
-            transition={{ duration: 0.24 }}
-            className="space-y-2"
-          >
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#FDE68A]">
-              // Architecture &amp; Deployed Builds
-            </p>
-            <h2 className="font-display font-black uppercase leading-[0.9] tracking-[-0.03em] text-[#FFFDF8] text-4xl sm:text-5xl">
-              SELECTED <span className="text-[#FDE68A]">SYSTEMS</span>
-            </h2>
-            <p className="max-w-lg text-xs sm:text-sm leading-relaxed text-white/80">
-              From ITI&apos;s .NET graduation platform to bilingual freelance builds —
-              open the laptop to step through each architecture.
-            </p>
-          </motion.div>
-
-          <div
-            ref={mobileCanvasRef}
-            className="relative w-full aspect-video overflow-hidden rounded-2xl border border-white/15 shadow-2xl"
-          >
-            <motion.div
-              animate={opening ? { scale: 4.1, rotateZ: -1.5 } : { scale: 1, rotateZ: 0 }}
-              transition={{ duration: 0.62, ease: [0.72, 0, 0.24, 1] }}
-              style={{ transformOrigin: SCREEN_ORIGIN }}
-              className="relative h-full w-full"
-            >
-              {renderLaptopStage()}
-            </motion.div>
-          </div>
-
-          <button
-            type="button"
-            onClick={handleOpen}
-            className="w-full rounded-full bg-white py-3 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[#141B2D] shadow-lg"
-          >
-            Open Flagship Systems ↓
-          </button>
+      {/* ================= MOBILE & TABLET SEAMLESS FULL-SCREEN LAPTOP STAGE (< 1024px) ================= */}
+      <div className="lg:hidden relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-[#1D2842]">
+        {/* Continuous Painted Twilight Sky Filling Upper Frame Seamlessly */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[56%] overflow-hidden">
+          <img
+            src={skyTwilight}
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-90"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/55 via-transparent to-[#1D2842]/30" />
         </div>
+
+        {/* Full-Bleed Walnut Studio Desk Floor Under Laptop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-b from-[#5E3A22] via-[#412614] to-[#231309]"
+        />
+
+        {/* Edge-to-Edge Illustrated Laptop Scene at Native 16:9 Ratio */}
+        <div
+          ref={mobileCanvasRef}
+          className="absolute inset-x-0 bottom-[52px] sm:bottom-[58px] w-full overflow-visible"
+        >
+          <motion.div
+            animate={opening ? { scale: 4.1, rotateZ: -1.5 } : { scale: 1, rotateZ: 0 }}
+            transition={{ duration: 0.62, ease: [0.72, 0, 0.24, 1] }}
+            style={{
+              transformOrigin: SCREEN_ORIGIN,
+              maskImage:
+                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+            }}
+            className="relative w-[178%] -left-[78%] aspect-video"
+          >
+            {renderLaptopStage()}
+          </motion.div>
+        </div>
+
+        {/* Left-Aligned Header Safely Below Fixed Top Bar */}
+        <motion.div
+          animate={opening ? { opacity: 0, x: -30 } : { opacity: 1, x: 0 }}
+          transition={{ duration: 0.24 }}
+          className="pointer-events-none select-none relative z-20 px-4 sm:px-8 pt-[76px] space-y-2 max-w-[92vw]"
+        >
+          <p className="inline-flex items-center gap-2 rounded-full bg-[#0F172A]/60 px-3 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#FDE68A] backdrop-blur-sm border border-white/20">
+            // Architecture &amp; Deployed Builds
+          </p>
+          <h2 className="hero-display-shadow font-display font-black uppercase leading-[0.88] tracking-[-0.03em] text-[#FFFDF8] text-[clamp(2.4rem,10.5vw,3.9rem)]">
+            SELECTED
+            <br />
+            <span className="text-[#FDE68A]">SYSTEMS</span>
+          </h2>
+          <p className="max-w-xs text-xs sm:text-sm leading-relaxed text-white/90 hero-display-shadow">
+            From ITI&apos;s .NET graduation platform to freelance builds — tap the
+            laptop to dive inside.
+          </p>
+        </motion.div>
+
+        {/* Bottom Floating Pill Matching Desktop */}
+        <motion.button
+          type="button"
+          onClick={handleOpen}
+          animate={opening ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#141B2D] backdrop-blur-md shadow-lg whitespace-nowrap"
+        >
+          <span>Tap the laptop to open systems</span>
+          <ArrowDown className="h-3.5 w-3.5 text-[#1D3557]" />
+        </motion.button>
       </div>
     </section>
   );
