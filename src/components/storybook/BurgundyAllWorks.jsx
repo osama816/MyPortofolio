@@ -77,7 +77,7 @@ export function BurgundyAllWorks({ onBackToFolders, onReturnHome }) {
   return (
     <section
       id="all-works"
-      className="relative min-h-[100svh] bg-[#141B2D] text-white px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-20 sm:pb-24"
+      className="relative min-viewport-lock bg-[#141B2D] text-white px-4 sm:px-8 lg:px-12 pt-24 sm:pt-28 pb-20 sm:pb-24"
     >
       <div className="mx-auto max-w-[1380px]">
         {/* Top Back to Flagship Folder Stack Pill */}

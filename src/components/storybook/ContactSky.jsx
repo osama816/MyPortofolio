@@ -47,7 +47,7 @@ export function ContactSky() {
   return (
     <section
       id="contact"
-      className="relative min-h-[100svh] w-full overflow-hidden flex items-center justify-center px-4 pt-24 pb-16 sm:py-24 bg-[#0F172A]"
+      className="relative min-viewport-lock w-full overflow-hidden flex items-center justify-center px-4 pt-24 pb-16 sm:py-24 bg-[#0F172A]"
     >
       {/* Starry Twilight Sky & City Skyline Backdrop */}
       <img

@@ -223,7 +223,7 @@ export function CertificatesShowcase() {
   return (
     <section
       id="certificates"
-      className="relative min-h-[100svh] scroll-mt-0 bg-[#0E1525] text-white pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8 overflow-hidden flex flex-col justify-center"
+      className="relative min-viewport-lock scroll-mt-0 bg-[#0E1525] text-white pt-24 sm:pt-28 pb-16 sm:pb-20 px-4 sm:px-8 overflow-hidden flex flex-col justify-center"
     >
       {/* Serene Nocturnal Blueprint Grid (low opacity, soothing eye comfort) */}
       <div

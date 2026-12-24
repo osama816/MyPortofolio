@@ -78,7 +78,7 @@ export function AboutMeadowJournal({
   return (
     <section
       id="about"
-      className="relative min-h-[100svh] lg:h-[100svh] lg:max-h-[980px] w-full overflow-hidden flex items-center bg-[#3C2819] pt-24 pb-20 lg:py-0"
+      className="relative min-viewport-lock w-full overflow-hidden flex items-center bg-[#3C2819] pt-24 pb-20 lg:py-16"
     >
       {/* Top-down Warm Walnut Architect Desk with Steaming Coffee & Lamp */}
       <img

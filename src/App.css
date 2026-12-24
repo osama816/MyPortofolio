@@ -204,6 +204,51 @@ body {
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
 }
 
+/* Viewport-locked containers so 100dvh matches mobile browser chrome dynamically with 100vh fallback */
+.viewport-lock {
+  height: 100vh;
+  height: 100dvh;
+}
+.min-viewport-lock {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.negative-viewport-offset {
+  margin-top: -100vh;
+  margin-top: -100dvh;
+}
+.studio-16-9-cover {
+  width: max(100vw, 177.78vh);
+  width: max(100vw, 177.78dvh);
+  height: max(100vh, 56.25vw);
+  height: max(100dvh, 56.25vw);
+}
+
+/* Landscape viewports use 16:9 panoramic studio; portrait phones & tablets use seamless tall twilight view */
+.studio-desktop-only {
+  display: none;
+}
+.studio-portrait-only {
+  display: block;
+}
+@media (min-aspect-ratio: 1 / 1) {
+  .studio-desktop-only {
+    display: block;
+  }
+  .studio-portrait-only {
+    display: none;
+  }
+}
+
+/* Keep hero typography & player compact on very short landscape heights (e.g. phones rotated horizontally) */
+@media (max-height: 520px) and (min-aspect-ratio: 1 / 1) {
+  .hero-landscape-compact {
+    top: 13%;
+    transform: scale(0.74);
+    transform-origin: top left;
+  }
+}
+
 /* Prevent mid-scroll hover accordions or cards from intercepting smooth section jumps */
 body.auto-nav-scrolling main {
   pointer-events: none !important;

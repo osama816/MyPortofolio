@@ -437,11 +437,11 @@ export function HeroMeadow({
     <section
       id="home"
       onMouseMove={handleMouseMove}
-      className="relative w-full overflow-hidden select-none bg-[#17223B]"
+      className="relative w-full viewport-lock overflow-hidden select-none bg-[#17223B]"
     >
-      {/* ================= DESKTOP STAGE (lg+ >= 1024px) ================= */}
-      <div className="hidden lg:block relative h-[100svh] min-h-[560px] w-full overflow-hidden">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[max(100vw,177.78vh)] h-[max(100vh,56.25vw)]">
+      {/* ================= DESKTOP STAGE (Landscape >= 1024px) ================= */}
+      <div className="studio-desktop-only relative viewport-lock w-full overflow-hidden">
+        <div className="studio-16-9-cover absolute bottom-0 left-1/2 -translate-x-1/2">
           <motion.div
             animate={
               zoomOrigin
@@ -465,7 +465,7 @@ export function HeroMeadow({
 
         <motion.div
           style={{ x: titleX, y: titleY }}
-          className="pointer-events-none absolute left-8 xl:left-12 top-[11%] z-20 flex flex-col items-start gap-3 max-w-[44vw]"
+          className="hero-landscape-compact pointer-events-none absolute left-6 lg:left-8 xl:left-12 top-[11%] z-20 flex flex-col items-start gap-3 max-w-[44vw]"
         >
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -492,35 +492,23 @@ export function HeroMeadow({
             <VinylPlayerPill />
           </motion.div>
         </motion.div>
-
-        <div className="pointer-events-none absolute bottom-4 left-8 xl:left-12 z-30 flex items-center gap-2 rounded-full bg-[#0F172A]/60 px-3.5 py-1.5 font-mono text-[10px] text-white/95 backdrop-blur-md border border-white/20">
-          <span>
-            Laptop → Systems · Window Plaque → Certificates · Notebook → About · Headphones → Contact
-          </span>
-        </div>
       </div>
 
-      {/* ================= MOBILE & TABLET SEAMLESS FULL-SCREEN STUDIO STAGE (< 1024px) ================= */}
-      <div className="lg:hidden relative h-[100svh] min-h-[640px] w-full overflow-hidden bg-[#2E1E13]">
-        {/* Continuous Painted Twilight Sky Filling Upper Studio Window Seamlessly */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[58%] overflow-hidden">
+      {/* ================= MOBILE & PORTRAIT TABLET FULL-BLEED STUDIO STAGE ================= */}
+      <div className="studio-portrait-only relative viewport-lock w-full overflow-hidden bg-[#2E1E13]">
+        {/* Continuous Painted Twilight Sky Filling Upper Window Area */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[72%] overflow-hidden">
           <img
             src={skyTwilight}
             alt=""
             aria-hidden="true"
             className="h-full w-full object-cover object-center opacity-95"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/45 via-transparent to-[#2E1E13]/35" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/45 via-transparent to-[#2E1E13]/30" />
         </div>
 
-        {/* Full-Bleed Walnut Studio Desk Bottom Extension so Tall 9:20 Screens Have Zero Gaps */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[28%] bg-gradient-to-b from-[#784A2A] via-[#56331B] to-[#321B0D]"
-        />
-
-        {/* Exact Desktop Hero Artwork Pinned Full-Width & Seamless (shows Plaque, Headphones, Osama, Notebook & Laptop at native 16:9!) */}
-        <div className="absolute inset-x-0 bottom-[38px] sm:bottom-[44px] w-full overflow-visible">
+        {/* Exact Studio Artwork Pinned Flush to Bottom Edge (Headphones, Notebook & Laptop Completely Uncovered!) */}
+        <div className="absolute inset-x-0 bottom-0 w-full overflow-visible">
           <motion.div
             animate={
               zoomOrigin
@@ -531,11 +519,11 @@ export function HeroMeadow({
             style={{
               transformOrigin: zoomOrigin || "50% 60%",
               maskImage:
-                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
             }}
-            className="relative w-[164%] -left-[58%] aspect-video"
+            className="relative w-[160%] -left-[56%] md:w-[144%] md:-left-[44%] aspect-video"
           >
             <img
               src={heroStudio}
@@ -546,8 +534,8 @@ export function HeroMeadow({
           </motion.div>
         </div>
 
-        {/* Top Typography Safely Below Fixed Header Pill (Zero Overlap!) */}
-        <div className="pointer-events-none relative z-20 px-4 sm:px-8 pt-[74px] flex flex-col items-start gap-2.5 max-w-[92vw]">
+        {/* Top Typography Safely Below Fixed Header Pill */}
+        <div className="pointer-events-none relative z-20 px-4 sm:px-8 pt-[72px] flex flex-col items-start gap-2.5 max-w-[92vw]">
           <p className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A]/60 px-2.5 py-1 font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white/95 backdrop-blur-md border border-white/25">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F59E0B] animate-pulse shrink-0" />
             <span>Full-Stack Software Engineer · .NET · Laravel · React</span>
@@ -561,43 +549,6 @@ export function HeroMeadow({
 
           <div className="origin-top-left scale-[0.88] xs:scale-95 sm:scale-100">
             <VinylPlayerPill />
-          </div>
-        </div>
-
-        {/* Sleek Desktop-Matching Bottom Interactive Cue Bar (Every Tag Is Tap-Enabled!) */}
-        <div className="absolute bottom-3 left-3 right-3 z-30 flex items-center justify-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-1.5 rounded-full bg-[#0F172A]/75 px-3 py-1.5 font-mono text-[10px] text-white/95 backdrop-blur-md border border-white/20 shadow-lg">
-            <button
-              type="button"
-              onClick={(e) => launchPortal(onOpenLaptop, e, "50% 50%")}
-              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
-            >
-              Laptop → Systems
-            </button>
-            <span className="opacity-40">·</span>
-            <button
-              type="button"
-              onClick={(e) => launchPortal(onOpenCertificates, e, "50% 50%")}
-              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
-            >
-              Plaque → Certs
-            </button>
-            <span className="opacity-40">·</span>
-            <button
-              type="button"
-              onClick={(e) => launchPortal(onOpenNotebook, e, "50% 50%")}
-              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
-            >
-              Book → About
-            </button>
-            <span className="opacity-40">·</span>
-            <button
-              type="button"
-              onClick={(e) => launchPortal(onOpenContact, e, "50% 50%")}
-              className="rounded-full px-2 py-0.5 hover:bg-white/15 active:scale-95 transition-all"
-            >
-              Audio → Contact
-            </button>
           </div>
         </div>
       </div>

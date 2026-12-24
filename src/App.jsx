@@ -150,7 +150,7 @@ function StorybookPortfolio() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#141B2D] text-[#1E221B]">
+    <div className="relative min-viewport-lock bg-[#141B2D] text-[#1E221B]">
       <Toaster position="top-center" richColors />
 
       <TopCompassNav
@@ -234,7 +234,7 @@ function StorybookPortfolio() {
             <div className="relative overflow-x-clip bg-[#192344]">
               <div
                 aria-hidden="true"
-                className="pointer-events-none sticky top-0 z-0 h-[100svh] w-full overflow-hidden"
+                className="pointer-events-none sticky top-0 z-0 viewport-lock w-full overflow-hidden"
               >
                 <img
                   src={skyTwilight}
@@ -264,7 +264,7 @@ function StorybookPortfolio() {
                 </svg>
               </div>
 
-              <div className="relative z-10 -mt-[100svh]">
+              <div className="relative z-10 negative-viewport-offset">
                 <MindKeychain />
 
                 <SkyLimitsBanner

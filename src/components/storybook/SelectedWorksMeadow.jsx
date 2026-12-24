@@ -178,14 +178,14 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
     <section
       id="work-intro"
       ref={ref}
-      className="relative w-full overflow-hidden bg-[#141B2D]"
+      className="relative w-full viewport-lock overflow-hidden bg-[#141B2D]"
     >
-      {/* ================= DESKTOP STAGE (lg+ >= 1024px) ================= */}
-      <div className="hidden lg:block relative h-[100svh] min-h-[580px] w-full overflow-hidden">
+      {/* ================= DESKTOP STAGE (Landscape >= 1024px) ================= */}
+      <div className="studio-desktop-only relative viewport-lock w-full overflow-hidden">
         {/* Outer wrapper handles CSS centering (-translate-x-1/2) & gentle scroll parallax without fighting click camera dive */}
         <div
           ref={desktopCanvasRef}
-          className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[max(100vw,177.78vh)] h-[max(100vh,56.25vw)]"
+          className="studio-16-9-cover absolute bottom-0 left-1/2 -translate-x-1/2"
         >
           <motion.div
             style={{ scale: sceneScale }}
@@ -223,7 +223,7 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
               : { opacity: 1, x: 0, scale: 1 }
           }
           transition={{ duration: 0.28, ease: "easeIn" }}
-          className="pointer-events-none select-none absolute left-8 xl:left-14 top-[14%] z-20 max-w-[44vw]"
+          className="hero-landscape-compact pointer-events-none select-none absolute left-6 lg:left-8 xl:left-14 top-[14%] z-20 max-w-[44vw]"
         >
           <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-[#0F172A]/60 px-3.5 py-1 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#FDE68A] backdrop-blur-sm border border-white/20">
             // Architecture &amp; Deployed Builds
@@ -250,10 +250,10 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
         </motion.button>
       </div>
 
-      {/* ================= MOBILE & TABLET SEAMLESS FULL-SCREEN LAPTOP STAGE (< 1024px) ================= */}
-      <div className="lg:hidden relative h-[100svh] min-h-[620px] w-full overflow-hidden bg-[#1D2842]">
+      {/* ================= MOBILE & PORTRAIT TABLET FULL-BLEED LAPTOP STAGE ================= */}
+      <div className="studio-portrait-only relative viewport-lock w-full overflow-hidden bg-[#1D2842]">
         {/* Continuous Painted Twilight Sky Filling Upper Frame Seamlessly */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[56%] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-[70%] overflow-hidden">
           <img
             src={skyTwilight}
             alt=""
@@ -263,16 +263,10 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
           <div className="absolute inset-0 bg-gradient-to-b from-[#0F172A]/55 via-transparent to-[#1D2842]/30" />
         </div>
 
-        {/* Full-Bleed Walnut Studio Desk Floor Under Laptop */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-gradient-to-b from-[#5E3A22] via-[#412614] to-[#231309]"
-        />
-
-        {/* Edge-to-Edge Illustrated Laptop Scene at Native 16:9 Ratio */}
+        {/* Edge-to-Edge Illustrated Laptop Scene Pinned Flush to Bottom Edge */}
         <div
           ref={mobileCanvasRef}
-          className="absolute inset-x-0 bottom-[52px] sm:bottom-[58px] w-full overflow-visible"
+          className="absolute inset-x-0 bottom-0 w-full overflow-visible"
         >
           <motion.div
             animate={opening ? { scale: 4.1, rotateZ: -1.5 } : { scale: 1, rotateZ: 0 }}
@@ -280,11 +274,11 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
             style={{
               transformOrigin: SCREEN_ORIGIN,
               maskImage:
-                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
               WebkitMaskImage:
-                "linear-gradient(to bottom, transparent 0%, black 7%, black 94%, transparent 100%)",
+                "linear-gradient(to bottom, transparent 0%, black 15%, black 100%)",
             }}
-            className="relative w-[178%] -left-[78%] aspect-video"
+            className="relative w-[174%] -left-[74%] md:w-[152%] md:-left-[52%] aspect-video"
           >
             {renderLaptopStage()}
           </motion.div>
@@ -308,19 +302,17 @@ export function SelectedWorksMeadow({ onOpenFolders }) {
             From ITI&apos;s .NET graduation platform to freelance builds — tap the
             laptop to dive inside.
           </p>
+          <div className="pt-1 pointer-events-auto">
+            <button
+              type="button"
+              onClick={handleOpen}
+              className="inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#141B2D] backdrop-blur-md shadow-lg whitespace-nowrap active:scale-95 transition-transform"
+            >
+              <span>Tap laptop to open systems</span>
+              <ArrowDown className="h-3.5 w-3.5 text-[#1D3557]" />
+            </button>
+          </div>
         </motion.div>
-
-        {/* Bottom Floating Pill Matching Desktop */}
-        <motion.button
-          type="button"
-          onClick={handleOpen}
-          animate={opening ? { opacity: 0, y: 16 } : { opacity: 1, y: 0 }}
-          transition={{ duration: 0.2 }}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 z-30 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-1.5 font-mono text-[10px] sm:text-[11px] font-semibold text-[#141B2D] backdrop-blur-md shadow-lg whitespace-nowrap"
-        >
-          <span>Tap the laptop to open systems</span>
-          <ArrowDown className="h-3.5 w-3.5 text-[#1D3557]" />
-        </motion.button>
       </div>
     </section>
   );
