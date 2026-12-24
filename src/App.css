@@ -223,6 +223,15 @@ body {
   min-height: 320px;
   max-height: 540px;
 }
+.folder-card-deck {
+  min-height: calc(100vh - 118px);
+  min-height: calc(100dvh - 118px);
+}
+@media (min-width: 1024px) {
+  .folder-card-deck {
+    min-height: 540px;
+  }
+}
 .studio-16-9-cover {
   width: max(100vw, 177.78vh);
   width: max(100vw, 177.78dvh);
