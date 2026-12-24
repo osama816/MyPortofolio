@@ -217,6 +217,12 @@ body {
   margin-top: -100vh;
   margin-top: -100dvh;
 }
+.book-open-canvas {
+  height: calc(100vh - 146px);
+  height: calc(100dvh - 146px);
+  min-height: 320px;
+  max-height: 540px;
+}
 .studio-16-9-cover {
   width: max(100vw, 177.78vh);
   width: max(100vw, 177.78dvh);
@@ -254,9 +260,48 @@ body.auto-nav-scrolling main {
   pointer-events: none !important;
 }
 
-/* Iris wipe transition helper */
+/* Iris wipe transition helper & realistic 3D book helpers */
 .book-page-perspective {
-  perspective: 1800px;
+  perspective: 2200px;
+}
+
+.book-sheet-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-gutter-left {
+  background: linear-gradient(
+    to left,
+    rgba(42, 26, 12, 0.16) 0%,
+    rgba(42, 26, 12, 0.05) 38%,
+    rgba(42, 26, 12, 0) 100%
+  );
+}
+
+.book-gutter-right {
+  background: linear-gradient(
+    to right,
+    rgba(42, 26, 12, 0.16) 0%,
+    rgba(42, 26, 12, 0.05) 38%,
+    rgba(42, 26, 12, 0) 100%
+  );
+}
+
+.page-curl-corner-left {
+  background: linear-gradient(
+    225deg,
+    rgba(255, 255, 255, 0) 46%,
+    rgba(195, 180, 152, 0.45) 49%,
+    #fbf7ee 52%,
+    #dfd3bc 100%
+  );
+  box-shadow: 3px -3px 8px rgba(45, 32, 16, 0.14);
 }
 
 @media (prefers-reduced-motion: reduce) {
